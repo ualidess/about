@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Suleiman Ualide — Личный лендинг</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+      :root {
+        --bg: #f5eedc;
+        --card: #faf7ef;
+        --text: #2c2c2c;
+        --muted: #6b7280;
+        --accent: #d19a66;
+        --glass: rgba(255, 255, 255, 0.6);
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", system-ui, Segoe UI, Roboto, Arial;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 40px;
+      }
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #c7894a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #08121a;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 18px;
+        font-weight: 600;
+      }
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 460px;
+        gap: 36px;
+        align-items: center;
+        padding: 40px;
+        max-width: 1200px;
+        margin: 20px auto;
+      }
+      .card {
+        background: var(--card);
+        padding: 28px;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(16, 24, 32, 0.06);
+      }
+
+      .intro h1 {
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+      .intro p {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #08121a;
+      }
+      .btn-ghost {
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        color: var(--muted);
+        background: transparent;
+      }
+
+      .profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .avatar {
+        width: 240px;
+        height: 240px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: #fff;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .meta {
+        margin-top: 14px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      section.card {
+        padding: 22px;
+      }
+      h2 {
+        margin: 0 0 12px 0;
+        font-size: 18px;
+        color: var(--text);
+      }
+      .main-list {
+        counter-reset: item;
+        padding-left: 18px;
+      }
+      .main-list li {
+        list-style: none;
+        margin-bottom: 8px;
+        counter-increment: item;
+      }
+      .main-list li:before {
+        content: counter(item) ". ";
+        color: var(--accent);
+        font-weight: 700;
+        margin-right: 6px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--glass);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      thead {
+        background: rgba(0, 0, 0, 0.02);
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        color: var(--muted);
+        font-weight: 600;
+      }
+      th {
+        color: var(--accent);
+        font-size: 13px;
+      }
+
+      .gallery {
+        display: flex;
+        gap: 12px;
+      }
+      .gallery a {
+        display: block;
+        border-radius: 8px;
+        overflow: hidden;
+        flex: 1;
+        min-height: 120px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .contact-block {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .contact-item {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      input,
+      button {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: transparent;
+        color: inherit;
+      }
+      button {
+        background: var(--accent);
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      footer {
+        text-align: center;
+        padding: 28px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .profile {
+          order: -1;
+        }
+        .main {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SU</div>
+      <div>
+        <div style="font-weight:700">Suleiman Ualide</div>
+        <div style="font-size:13px;color:var(--muted)">интересуюсь веб разработкой</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#main">Main</a>
+      <a href="#skills">Таблица навыков</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="card intro">
+      <h1>Привет — я Уалиде</h1>
+      <p>Коротко: интересуюсь веб-разработкой и простыми решениями. Нравится идея чистых интерфейсов и быстрых сайтов.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contacts">Связаться</a>
+        <a class="btn btn-ghost" href="#projects">Проекты</a>
+      </div>
+
+      <div style="margin-top:18px;color:var(--muted);font-size:13px">Email: suleimanualide@gmail.com</div>
+    </div>
+
+
+  </section>
+
+  <main>
+    <section id="about" class="card">
+      <h2>Обо мне</h2>
+      <p style="color:var(--muted);margin-bottom:10px"></p>
+      <ul class="main-list">
+        <li>Учусь веб-разработке</li>
+        <li>Делаю простые интерфейсы</li>
+        <li>Люблю разбираться в данных</li>
+        <li>Волонтёрила на конференциях</li>
+      </ul>
+    </section>
+
+    <section id="main" class="card">
+      <h2>Main</h2>
+      <p style="color:var(--muted);margin-bottom:8px">Что люблю делать:</p>
+      <ol style="padding-left:18px;color:var(--muted);font-weight:600">
+        <li>Писать чистый HTML/CSS</li>
+        <li>Прототипировать идеи</li>
+        <li>Анализировать простые данные</li>
+        <li>Подбирать цвет и типографику</li>
+      </ol>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Таблица навыков</h2>
+      <table>
+        <thead>
+          <tr><th>Навык</th><th>Уровень</th><th>Комментарий</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTML/CSS</td><td>Средний</td><td>Верстаю адаптивно</td></tr>
+          <tr><td>JS (базово)</td><td>Начальный</td><td>Умею небольшие скрипты</td></tr>
+          <tr><td>Аналитика</td><td>Средний</td><td>Работаю с таблицами</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="gallery" class="card">
+      <h2>Галерея</h2>
+      <div class="gallery">
+        <!-- Ваша фото -->
+        <a href="images.jpg" target="_blank" title="Моё фото"><img src="images.jpg" alt="Моё фото"></a>
+        <!-- Фото из интернета -->
+        <a href="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=60" target="_blank" title="Пример фото из сети">
+          <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=60" alt="Фото из сети">
+        </a>
+      </div>
+    </section>
+
+    <section id="contacts" class="card">
+      <h2>Контакты</h2>
+      <div class="contact-block">
+        <div class="contact-item">Имя: Сулейман Уалиде</div>
+        <div class="contact-item">Email: <a href="mailto:suleimanualide@gmail.com" style="color:var(--accent);text-decoration:none">suleimanualide@gmail.com</a></div>
+        <div class="contact-item">Телефон: +7 701 123 4567</div>
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+      <form id="contactForm" aria-label="Форма связи">
+        <input type="text" name="name" placeholder="Имя" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="tel" name="phone" placeholder="Номер" pattern="\+?[0-9\s\-()]{7,}" />
+        <button type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Сулейман Уалиде — короткий личный лендинг
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value || '—';
+      alert('Спасибо, ' + name + '! Сообщение получено.');
+      this.reset();
+    });
+ 
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+  </script>
+</body>
+</html>
